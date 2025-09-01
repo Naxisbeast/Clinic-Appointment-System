@@ -21,8 +21,8 @@ const Hero = () => {
               <a href="#features" className="text-muted-foreground hover:text-primary transition-colors">Features</a>
               <a href="#benefits" className="text-muted-foreground hover:text-primary transition-colors">Benefits</a>
               <ThemeToggle />
-              <Button variant="outline">Login</Button>
-              <Button>Get Started</Button>
+              <Button variant="outline" onClick={() => window.location.href = '/auth'}>Login</Button>
+              <Button onClick={() => window.location.href = '/auth'}>Get Started</Button>
             </div>
           </div>
         </div>
