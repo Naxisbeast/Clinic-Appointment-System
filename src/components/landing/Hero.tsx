@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ThemeToggle } from "@/components/theme-toggle";
 import heroImage from "@/assets/hero-medical.jpg";
 import { Calendar, Users, Shield, Clock } from "lucide-react";
 
@@ -7,7 +8,7 @@ const Hero = () => {
   return (
     <div className="min-h-screen bg-gradient-subtle">
       {/* Navigation */}
-      <nav className="bg-white/80 backdrop-blur-md border-b border-border sticky top-0 z-50">
+      <nav className="bg-background/80 backdrop-blur-md border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
@@ -19,6 +20,7 @@ const Hero = () => {
             <div className="hidden md:flex items-center space-x-6">
               <a href="#features" className="text-muted-foreground hover:text-primary transition-colors">Features</a>
               <a href="#benefits" className="text-muted-foreground hover:text-primary transition-colors">Benefits</a>
+              <ThemeToggle />
               <Button variant="outline">Login</Button>
               <Button>Get Started</Button>
             </div>
@@ -84,7 +86,7 @@ const Hero = () => {
               </div>
               
               {/* Floating Cards */}
-              <Card className="absolute -top-4 -right-4 p-4 bg-white/90 backdrop-blur-sm shadow-glow">
+              <Card className="absolute -top-4 -right-4 p-4 bg-card/90 backdrop-blur-sm shadow-glow">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center">
                     <Users className="w-5 h-5 text-accent" />
@@ -96,7 +98,7 @@ const Hero = () => {
                 </div>
               </Card>
 
-              <Card className="absolute -bottom-4 -left-4 p-4 bg-white/90 backdrop-blur-sm shadow-glow">
+              <Card className="absolute -bottom-4 -left-4 p-4 bg-card/90 backdrop-blur-sm shadow-glow">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
                     <Clock className="w-5 h-5 text-primary" />
