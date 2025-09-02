@@ -14,6 +14,161 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointments: {
+        Row: {
+          appointment_date: string
+          appointment_time: string
+          created_at: string | null
+          diagnosis: string | null
+          doctor_id: string
+          duration_minutes: number | null
+          id: string
+          notes: string | null
+          patient_id: string
+          prescription: string | null
+          reason_for_visit: string | null
+          status: Database["public"]["Enums"]["appointment_status"] | null
+          updated_at: string | null
+        }
+        Insert: {
+          appointment_date: string
+          appointment_time: string
+          created_at?: string | null
+          diagnosis?: string | null
+          doctor_id: string
+          duration_minutes?: number | null
+          id?: string
+          notes?: string | null
+          patient_id: string
+          prescription?: string | null
+          reason_for_visit?: string | null
+          status?: Database["public"]["Enums"]["appointment_status"] | null
+          updated_at?: string | null
+        }
+        Update: {
+          appointment_date?: string
+          appointment_time?: string
+          created_at?: string | null
+          diagnosis?: string | null
+          doctor_id?: string
+          duration_minutes?: number | null
+          id?: string
+          notes?: string | null
+          patient_id?: string
+          prescription?: string | null
+          reason_for_visit?: string | null
+          status?: Database["public"]["Enums"]["appointment_status"] | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clinic_settings: {
+        Row: {
+          advance_booking_days: number | null
+          appointment_duration: number | null
+          cancellation_hours: number | null
+          clinic_address: string | null
+          clinic_email: string | null
+          clinic_name: string
+          clinic_phone: string | null
+          created_at: string | null
+          id: string
+          updated_at: string | null
+          working_days: string[] | null
+        }
+        Insert: {
+          advance_booking_days?: number | null
+          appointment_duration?: number | null
+          cancellation_hours?: number | null
+          clinic_address?: string | null
+          clinic_email?: string | null
+          clinic_name: string
+          clinic_phone?: string | null
+          created_at?: string | null
+          id?: string
+          updated_at?: string | null
+          working_days?: string[] | null
+        }
+        Update: {
+          advance_booking_days?: number | null
+          appointment_duration?: number | null
+          cancellation_hours?: number | null
+          clinic_address?: string | null
+          clinic_email?: string | null
+          clinic_name?: string
+          clinic_phone?: string | null
+          created_at?: string | null
+          id?: string
+          updated_at?: string | null
+          working_days?: string[] | null
+        }
+        Relationships: []
+      }
+      doctors: {
+        Row: {
+          bio: string | null
+          consultation_fee: number | null
+          created_at: string | null
+          education: string | null
+          id: string
+          is_available: boolean | null
+          license_number: string
+          specialization: string
+          updated_at: string | null
+          working_hours: Json | null
+          years_of_experience: number | null
+        }
+        Insert: {
+          bio?: string | null
+          consultation_fee?: number | null
+          created_at?: string | null
+          education?: string | null
+          id: string
+          is_available?: boolean | null
+          license_number: string
+          specialization: string
+          updated_at?: string | null
+          working_hours?: Json | null
+          years_of_experience?: number | null
+        }
+        Update: {
+          bio?: string | null
+          consultation_fee?: number | null
+          created_at?: string | null
+          education?: string | null
+          id?: string
+          is_available?: boolean | null
+          license_number?: string
+          specialization?: string
+          updated_at?: string | null
+          working_hours?: Json | null
+          years_of_experience?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "doctors_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       "med-sched-assist_Table": {
         Row: {
           created_at: string
@@ -29,6 +184,92 @@ export type Database = {
         }
         Relationships: []
       }
+      patients: {
+        Row: {
+          address: string | null
+          allergies: string | null
+          created_at: string | null
+          current_medications: string | null
+          date_of_birth: string | null
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          gender: Database["public"]["Enums"]["gender"] | null
+          id: string
+          insurance_number: string | null
+          insurance_provider: string | null
+          medical_history: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          address?: string | null
+          allergies?: string | null
+          created_at?: string | null
+          current_medications?: string | null
+          date_of_birth?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          gender?: Database["public"]["Enums"]["gender"] | null
+          id: string
+          insurance_number?: string | null
+          insurance_provider?: string | null
+          medical_history?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          address?: string | null
+          allergies?: string | null
+          created_at?: string | null
+          current_medications?: string | null
+          date_of_birth?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          gender?: Database["public"]["Enums"]["gender"] | null
+          id?: string
+          insurance_number?: string | null
+          insurance_provider?: string | null
+          medical_history?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patients_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          email: string
+          full_name: string
+          id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          email: string
+          full_name: string
+          id: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -37,7 +278,14 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      appointment_status:
+        | "scheduled"
+        | "confirmed"
+        | "completed"
+        | "cancelled"
+        | "no_show"
+      gender: "male" | "female" | "other" | "prefer_not_to_say"
+      user_role: "patient" | "doctor" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -164,6 +412,16 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      appointment_status: [
+        "scheduled",
+        "confirmed",
+        "completed",
+        "cancelled",
+        "no_show",
+      ],
+      gender: ["male", "female", "other", "prefer_not_to_say"],
+      user_role: ["patient", "doctor", "admin"],
+    },
   },
 } as const
