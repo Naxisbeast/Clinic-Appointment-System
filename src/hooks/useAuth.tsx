@@ -1,7 +1,18 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { User, AuthError } from '@supabase/supabase-js'
-import { supabase, Profile } from '@/lib/supabase'
+import { supabase } from '@/integrations/supabase/client'
 import { toast } from 'sonner'
+
+// Profile type definition
+interface Profile {
+  id: string
+  email: string
+  full_name: string
+  role: 'patient' | 'doctor' | 'admin'
+  phone?: string
+  created_at: string
+  updated_at: string
+}
 
 interface AuthContextType {
   user: User | null
