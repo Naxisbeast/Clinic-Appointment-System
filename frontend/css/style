@@ -1,0 +1,150 @@
+@import url();
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f9f9f9;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, #009688, #00796b);
+  padding: 1rem;
+}
+
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1.3rem;
+  transition: color 0.3s ease;
+}
+
+.navbar .navbar-brand:hover {
+  color: #e0f2f1 !important;
+}
+
+/* Headings */
+h2 {
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #00796b;
+  text-align: center;
+}
+
+/* Doctor List Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  color: #009688;
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  color: #555;
+}
+
+.card .btn {
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* Forms (Login / Register) */
+form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #444;
+}
+
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  transition: border-color 0.3s;
+}
+
+.form-control:focus {
+  border-color: #965a00;
+  box-shadow: 0 0 6px rgba(0, 150, 136, 0.2);
+}
+
+.toggle-password {
+  position: absolute;
+  top: 70%;
+  right: 15px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  user-select: none;
+  font-weight: 500;
+  color: #00796b;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #009688;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  padding: 0.6rem;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #00796b;
+}
+
+.btn-outline-primary {
+  border-radius: 25px;
+  color: #009688;
+  border-color: #009688;
+  transition: all 0.3s;
+}
+
+.btn-outline-primary:hover {
+  background-color: #009688;
+  color: #fff;
+}
+
+/* Auth Links */
+.container p a {
+  color: #009688;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.container p a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #f0f0f0;
+  border-top: 1px solid #ddd;
+  margin-top: auto;
+}
