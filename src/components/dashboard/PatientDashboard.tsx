@@ -2,9 +2,11 @@ import { useAuth } from '@/hooks/useAuth'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Calendar, User, FileText, Clock } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 export const PatientDashboard = () => {
   const { profile } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -68,11 +70,19 @@ export const PatientDashboard = () => {
             <CardDescription>Common tasks and shortcuts</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/book-appointment')}
+            >
               <Calendar className="mr-2 h-4 w-4" />
               Book New Appointment
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/patient/records')}
+            >
               <FileText className="mr-2 h-4 w-4" />
               View Medical Records
             </Button>

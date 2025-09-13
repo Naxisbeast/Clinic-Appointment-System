@@ -8,6 +8,10 @@ import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
 import { Auth } from "./pages/Auth";
 import { Dashboard } from "./pages/Dashboard";
+import { BookAppointment } from "./pages/BookAppointment";
+import { DoctorSchedule } from "./pages/DoctorSchedule";
+import { DoctorAvailability } from "./pages/DoctorAvailability";
+import { PatientRecords } from "./pages/PatientRecords";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +33,10 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/book-appointment" element={<BookAppointment />} />
+              <Route path="/doctor/schedule" element={<DoctorSchedule />} />
+              <Route path="/doctor/availability" element={<DoctorAvailability />} />
+              <Route path="/patient/records" element={<PatientRecords />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
