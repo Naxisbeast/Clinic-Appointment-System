@@ -78,12 +78,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         .from('profiles')
         .select('*')
         .eq('id', userId)
-        .single()
+        .maybeSingle()
 
       if (error) {
         console.error('Error fetching profile:', error)
         toast.error('Error loading profile')
       } else {
+        // If no profile exists, that's okay - user might need to complete setup
         setProfile(data)
       }
     } catch (error) {
