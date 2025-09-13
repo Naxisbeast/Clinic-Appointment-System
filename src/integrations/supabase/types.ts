@@ -169,21 +169,6 @@ export type Database = {
           },
         ]
       }
-      "med-sched-assist_Table": {
-        Row: {
-          created_at: string
-          id: number
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
-        }
-        Relationships: []
-      }
       patients: {
         Row: {
           address: string | null
