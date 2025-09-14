@@ -12,6 +12,7 @@ import { BookAppointment } from "./pages/BookAppointment";
 import { DoctorSchedule } from "./pages/DoctorSchedule";
 import { DoctorAvailability } from "./pages/DoctorAvailability";
 import { PatientRecords } from "./pages/PatientRecords";
+import NotificationSettings from "./pages/NotificationSettings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const App = () => (
               <Route path="/doctor/schedule" element={<DoctorSchedule />} />
               <Route path="/doctor/availability" element={<DoctorAvailability />} />
               <Route path="/patient/records" element={<PatientRecords />} />
+              <Route path="/notification-settings" element={<NotificationSettings />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

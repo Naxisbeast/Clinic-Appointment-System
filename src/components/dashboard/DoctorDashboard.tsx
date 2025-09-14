@@ -1,7 +1,7 @@
 import { useAuth } from '@/hooks/useAuth'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Calendar, Users, Clock, TrendingUp } from 'lucide-react'
+import { Calendar, Users, Clock, TrendingUp, Bell } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 export const DoctorDashboard = () => {
@@ -117,7 +117,15 @@ export const DoctorDashboard = () => {
             <CardDescription>Common tasks and shortcuts</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Button 
+            <Button
+              onClick={() => navigate('/notification-settings')}
+              variant="outline"
+              className="w-full"
+            >
+              <Bell className="h-4 w-4 mr-2" />
+              Notification Settings
+            </Button>
+            <Button
               className="w-full justify-start" 
               variant="outline"
               onClick={() => navigate('/doctor/schedule')}
