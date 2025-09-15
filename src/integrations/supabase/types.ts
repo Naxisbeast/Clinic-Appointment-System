@@ -169,6 +169,91 @@ export type Database = {
           },
         ]
       }
+      medical_records: {
+        Row: {
+          appointment_id: string | null
+          attachments: Json | null
+          created_at: string
+          description: string | null
+          diagnosis: string | null
+          doctor_id: string
+          id: string
+          is_confidential: boolean | null
+          lab_results: Json | null
+          medications: Json | null
+          notes: string | null
+          patient_id: string
+          record_date: string
+          record_type: string
+          title: string
+          treatment: string | null
+          updated_at: string
+          vital_signs: Json | null
+        }
+        Insert: {
+          appointment_id?: string | null
+          attachments?: Json | null
+          created_at?: string
+          description?: string | null
+          diagnosis?: string | null
+          doctor_id: string
+          id?: string
+          is_confidential?: boolean | null
+          lab_results?: Json | null
+          medications?: Json | null
+          notes?: string | null
+          patient_id: string
+          record_date?: string
+          record_type: string
+          title: string
+          treatment?: string | null
+          updated_at?: string
+          vital_signs?: Json | null
+        }
+        Update: {
+          appointment_id?: string | null
+          attachments?: Json | null
+          created_at?: string
+          description?: string | null
+          diagnosis?: string | null
+          doctor_id?: string
+          id?: string
+          is_confidential?: boolean | null
+          lab_results?: Json | null
+          medications?: Json | null
+          notes?: string | null
+          patient_id?: string
+          record_date?: string
+          record_type?: string
+          title?: string
+          treatment?: string | null
+          updated_at?: string
+          vital_signs?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_records_appointment_id_fkey"
+            columns: ["appointment_id"]
+            isOneToOne: false
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_records_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_records_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           appointment_id: string | null
@@ -271,6 +356,59 @@ export type Database = {
             columns: ["id"]
             isOneToOne: true
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      prescriptions: {
+        Row: {
+          created_at: string
+          dosage: string
+          duration: string | null
+          end_date: string | null
+          frequency: string
+          id: string
+          instructions: string | null
+          is_active: boolean | null
+          medical_record_id: string
+          medication_name: string
+          start_date: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          dosage: string
+          duration?: string | null
+          end_date?: string | null
+          frequency: string
+          id?: string
+          instructions?: string | null
+          is_active?: boolean | null
+          medical_record_id: string
+          medication_name: string
+          start_date?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          dosage?: string
+          duration?: string | null
+          end_date?: string | null
+          frequency?: string
+          id?: string
+          instructions?: string | null
+          is_active?: boolean | null
+          medical_record_id?: string
+          medication_name?: string
+          start_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prescriptions_medical_record_id_fkey"
+            columns: ["medical_record_id"]
+            isOneToOne: false
+            referencedRelation: "medical_records"
             referencedColumns: ["id"]
           },
         ]
