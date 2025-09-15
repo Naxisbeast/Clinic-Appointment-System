@@ -29,13 +29,10 @@ serve(async (req) => {
     // Fetch the notification details
     const { data: notification, error: notificationError } = await supabase
       .from('notifications')
-      .select(`
-        *,
-        profiles:user_id (email, full_name, notification_preferences)
-      `)
+      .select('*')
       .eq('id', notificationId)
       .single();
-
+    
     if (notificationError || !notification) {
       console.error('Error fetching notification:', notificationError);
       return new Response(JSON.stringify({ error: 'Notification not found' }), {
@@ -44,8 +41,23 @@ serve(async (req) => {
       });
     }
 
+    // Fetch the user profile separately
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('email, full_name, notification_preferences')
+      .eq('id', notification.user_id)
+      .single();
+
+    if (profileError || !profile) {
+      console.error('Error fetching user profile:', profileError);
+      return new Response(JSON.stringify({ error: 'User profile not found' }), {
+        status: 404,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Check if user has email notifications enabled
-    const preferences = notification.profiles?.notification_preferences;
+    const preferences = profile.notification_preferences;
     if (!preferences?.email) {
       console.log('User has disabled email notifications');
       
@@ -66,7 +78,7 @@ serve(async (req) => {
     // Send email notification
     const emailResponse = await resend.emails.send({
       from: 'HealthCare <healthcare@resend.dev>',
-      to: [notification.profiles.email],
+      to: [profile.email],
       subject: notification.email_subject,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
