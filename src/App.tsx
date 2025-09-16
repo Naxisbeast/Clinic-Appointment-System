@@ -12,6 +12,8 @@ import { BookAppointment } from "./pages/BookAppointment";
 import { DoctorSchedule } from "./pages/DoctorSchedule";
 import { DoctorAvailability } from "./pages/DoctorAvailability";
 import { PatientRecords } from "./pages/PatientRecords";
+import { Profile } from "./pages/Profile";
+import { AdminUsers } from "./pages/AdminUsers";
 import NotificationSettings from "./pages/NotificationSettings";
 import NotFound from "./pages/NotFound";
 
@@ -38,6 +40,8 @@ const App = () => (
               <Route path="/doctor/schedule" element={<DoctorSchedule />} />
               <Route path="/doctor/availability" element={<DoctorAvailability />} />
               <Route path="/patient/records" element={<PatientRecords />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/admin/users" element={<AdminUsers />} />
               <Route path="/notification-settings" element={<NotificationSettings />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

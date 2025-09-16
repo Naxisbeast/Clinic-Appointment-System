@@ -70,11 +70,19 @@ export const AdminDashboard = () => {
             <CardDescription>Manage users and their roles</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/admin/users')}
+            >
               <Users className="mr-2 h-4 w-4" />
               View All Users
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/admin/users')}
+            >
               <Users className="mr-2 h-4 w-4" />
               Manage Doctors
             </Button>
@@ -95,15 +103,27 @@ export const AdminDashboard = () => {
             <CardDescription>Configure clinic operations</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/notification-settings')}
+            >
               <Settings className="mr-2 h-4 w-4" />
               Clinic Settings
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/doctor/schedule')}
+            >
               <Calendar className="mr-2 h-4 w-4" />
               Appointment Settings
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/admin/users')}
+            >
               <BarChart3 className="mr-2 h-4 w-4" />
               Analytics & Reports
             </Button>

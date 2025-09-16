@@ -94,7 +94,11 @@ export const PatientDashboard = () => {
               <FileText className="mr-2 h-4 w-4" />
               View Medical Records
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/profile')}
+            >
               <User className="mr-2 h-4 w-4" />
               Update Profile
             </Button>
