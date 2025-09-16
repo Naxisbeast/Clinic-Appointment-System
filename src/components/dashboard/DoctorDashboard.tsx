@@ -133,7 +133,11 @@ export const DoctorDashboard = () => {
               <Calendar className="mr-2 h-4 w-4" />
               View Full Schedule
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/patient/records')}
+            >
               <Users className="mr-2 h-4 w-4" />
               Patient Records
             </Button>

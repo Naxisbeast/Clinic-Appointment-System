@@ -2,9 +2,11 @@ import { useAuth } from '@/hooks/useAuth'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Users, Calendar, Settings, BarChart3 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 export const AdminDashboard = () => {
   const { profile } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -76,7 +78,11 @@ export const AdminDashboard = () => {
               <Users className="mr-2 h-4 w-4" />
               Manage Doctors
             </Button>
-            <Button className="w-full justify-start" variant="outline">
+            <Button 
+              className="w-full justify-start" 
+              variant="outline"
+              onClick={() => navigate('/patient/records')}
+            >
               <Users className="mr-2 h-4 w-4" />
               Patient Records
             </Button>
