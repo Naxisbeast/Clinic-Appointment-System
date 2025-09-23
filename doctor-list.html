@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor List - Medical App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Skip link -->
+    <a href="#main-content" class="sr-only sr-only-focusable">Skip to main content</a>
+
+    <!-- Navbar (same as home) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Medical App</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointment.html">Book Appointment</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+                    <!--<li class="nav-item"><a class="nav-link" href="doctor-dashboard.html">Doctor Dash</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patient-dashboard.html">Patient Dash</a></li>-->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="container mt-5">
+        <h2 class="mb-4 text-center">Our Doctors</h2>
+        
+        <!-- Search & Filter - simple inputs -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="search" class="form-label">Search by Name</label>
+                <input type="text" class="form-control" id="search" placeholder="Type doctor name..." aria-label="Search doctors">
+            </div>
+            <div class="col-md-6">
+                <label for="filter" class="form-label">Filter by Specialty</label>
+                <select class="form-select" id="filter" aria-label="Filter by specialty">
+                    <option value="">All Specialties</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Dermatology">Dermatology</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Doctor Cards Container -->
+        <div id="doctor-container" class="row">
+            <!-- Cards will be added by JS -->
+        </div>
+    </main>
+
+    <!-- Simple JS for Dynamic Doctors, Search & Filter -->
+    <script>
+        // Fake doctor data (like a list in memory)
+        const doctors = [
+            { id: 1, name: 'Dr. Xolani Nkosi', specialty: 'Cardiology', fee: 'R1950', experience: '10 years', img: 'https://thevoiceofblackcincinnati.com/wp-content/uploads/2021/06/AdobeStock_305412791-scaled.jpeg' },
+            { id: 2, name: 'Dr. Buhle Ndlovu', specialty: 'Pediatrics', fee: 'R1800', experience: '8 years', img: 'https://www.essence.com/wp-content/uploads/2017/10/1508963400/GettyImages-638647058.jpg?width=1280' },
+            { id: 3, name: 'Dr. Nomonde Mbongwa', specialty: 'Dermatology', fee: 'R2000', experience: '12 years', img: 'https://img.freepik.com/premium-photo/happy-african-female-doctor-wear-blue-uniform-looking-camera-hospital-office_94574-18518.jpg' }
+        ];
+
+        // Function to show all doctors (beginner loop)
+        function showDoctors(doctorsList) {
+            const container = document.getElementById('doctor-container');
+            container.innerHTML = '';  // Clear old cards
+            doctorsList.forEach(doctor => {
+                const card = `
+                    <div class="col-md-4 mb-3 doctor-card" data-name="${doctor.name.toLowerCase()}" data-specialty="${doctor.specialty.toLowerCase()}">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <img src="${doctor.img}" class="card-img-top" alt="${doctor.name} photo" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">${doctor.name}</h5>
+                                <p class="card-text"><strong>Specialty:</strong> ${doctor.specialty}</p>
+                                <p class="card-text"><strong>Fee:</strong> ${doctor.fee}</p>
+                                <p class="card-text"><strong>Experience:</strong> ${doctor.experience}</p>
+                                <a href="appointment.html?id=${doctor.id}" class="btn btn-outline-primary" aria-label="View ${doctor.name} profile">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // Show doctors on load
+        showDoctors(doctors);
+
+        // Search & Filter (simple event listeners)
+        document.getElementById('search').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const filterValue = document.getElementById('filter').value.toLowerCase();
+            const filtered = doctors.filter(doctor => 
+                doctor.name.toLowerCase().includes(searchTerm) && 
+                (filterValue === '' || doctor.specialty.toLowerCase() === filterValue)
+            );
+            showDoctors(filtered);
+        });
+
+        document.getElementById('filter').addEventListener('change', function() {
+            // Same as above - re-filter
+            const searchTerm = document.getElementById('search').value.toLowerCase();
+            const filterValue = this.value.toLowerCase();
+            const filtered = doctors.filter(doctor => 
+                doctor.name.toLowerCase().includes(searchTerm) && 
+                (filterValue === '' || doctor.specialty.toLowerCase() === filterValue)
+            );
+            showDoctors(filtered);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
