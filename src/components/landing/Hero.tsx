@@ -3,10 +3,8 @@ import { Card } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
 import heroImage from "@/assets/hero-medical.jpg";
 import { Calendar, Users, Shield, Clock } from "lucide-react";
-
 const Hero = () => {
-  return (
-    <div className="min-h-screen bg-gradient-subtle">
+  return <div className="min-h-screen bg-gradient-subtle">
       {/* Navigation */}
       <nav className="bg-background/80 backdrop-blur-md border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
@@ -77,11 +75,7 @@ const Hero = () => {
 
             <div className="relative">
               <div className="relative rounded-2xl overflow-hidden shadow-elegant">
-                <img 
-                  src={heroImage} 
-                  alt="Modern clinic appointment scheduling interface" 
-                  className="w-full h-auto"
-                />
+                <img src={heroImage} alt="Modern clinic appointment scheduling interface" className="w-full h-auto" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
               </div>
               
@@ -274,14 +268,10 @@ const Hero = () => {
               </div>
               <span className="text-xl font-semibold">CASS</span>
             </div>
-            <p className="text-muted-foreground text-center">
-              © 2024 Clinic Appointment Scheduling System. All rights reserved.
-            </p>
+            <p className="text-muted-foreground text-center">© 2025 Clinic Appointment Scheduling System. All rights reserved.</p>
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default Hero;
