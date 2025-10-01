@@ -3,10 +3,13 @@ from . import views
 
 urlpatterns = [
     # Authentication
-    path('auth/register/', views.register),
-    path('auth/me/', views.me),
+    path('auth/register/', views.register, name='register'),
+    path('auth/me/', views.me, name='me'),
+    
+    # Appointments
+    path('book-appointment/', views.book_appointment, name='book_appointment'),
 
     # Role-based test endpoints
-    path('doctor/only/', views.doctor_only_sample),
-    path('patient/only/', views.patient_only_sample),
+    path('doctor/only/', views.doctor_only_sample, name='doctor_only'),
+    path('patient/only/', views.patient_only_sample, name='patient_only'),
 ]
