@@ -83,11 +83,30 @@ def book_appointment(request):
                 "error": "Invalid datetime format. Use ISO format (e.g., 2024-01-15T10:00:00)"
             }, status=400)
         
+        # Validate end_time is after start_time
+        if end_time <= start_time:
+            return Response({
+                "error": "end_time must be after start_time"
+            }, status=400)
+        
         # Get the doctor
         try:
             doctor = DoctorProfile.objects.get(id=doctor_id)
         except DoctorProfile.DoesNotExist:
             return Response({"error": "Doctor not found"}, status=404)
+        
+        # Check for conflicting appointments
+        conflicting = Appointments.objects.filter(
+            doctor=doctor,
+            start_time__lt=end_time,
+            end_time__gt=start_time,
+            status='booked'
+        ).exists()
+        
+        if conflicting:
+            return Response({
+                "error": "This time slot is not available. Please choose a different time."
+            }, status=400)
         
         # Create the appointment
         appointment = Appointments.objects.create(
@@ -109,6 +128,64 @@ def book_appointment(request):
         
     except Exception as e:
         return Response({"error": str(e)}, status=400)
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def list_appointments(request):
+    """List appointments for the current user"""
+    user = request.user
+    
+    # Check if user is a doctor
+    try:
+        doctor = DoctorProfile.objects.get(user=user)
+        appointments = Appointments.objects.filter(doctor=doctor).order_by('-start_time')
+        user_type = 'doctor'
+    except DoctorProfile.DoesNotExist:
+        # User is a patient
+        appointments = Appointments.objects.filter(patient=user).order_by('-start_time')
+        user_type = 'patient'
+    
+    appointments_data = []
+    for apt in appointments:
+        appointments_data.append({
+            'id': apt.id,
+            'patient': apt.patient.username,
+            'doctor': str(apt.doctor),
+            'start_time': apt.start_time,
+            'end_time': apt.end_time,
+            'status': apt.status,
+            'notes': apt.notes
+        })
+    
+    return Response({
+        'user_type': user_type,
+        'appointments': appointments_data,
+        'total_count': len(appointments_data)
+    })
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def list_doctors(request):
+    """List all available doctors"""
+    doctors = DoctorProfile.objects.all().select_related('user')
+    
+    doctors_data = []
+    for doctor in doctors:
+        doctors_data.append({
+            'id': doctor.id,
+            'name': doctor.user.get_full_name() or doctor.user.username,
+            'specialty': doctor.specialty,
+            'experience_years': doctor.experience_years,
+            'fee': str(doctor.fee)
+        })
+    
+    return Response({
+        'doctors': doctors_data,
+        'total_count': len(doctors_data)
+    })
+
 
 
 # Testing role-restricted views
