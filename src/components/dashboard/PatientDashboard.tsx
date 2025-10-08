@@ -1,12 +1,64 @@
+import { useState, useEffect } from 'react'
 import { useAuth } from '@/hooks/useAuth'
+import { supabase } from '@/integrations/supabase/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Calendar, User, FileText, Clock, Bell } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
+interface Appointment {
+  id: string
+  appointment_date: string
+  appointment_time: string
+  status: string
+  doctor_profile: {
+    full_name: string
+  }
+}
+
 export const PatientDashboard = () => {
-  const { profile } = useAuth()
+  const { user, profile } = useAuth()
   const navigate = useNavigate()
+  const [appointments, setAppointments] = useState<Appointment[]>([])
+  const [recordsCount, setRecordsCount] = useState(0)
+
+  useEffect(() => {
+    if (user) {
+      fetchAppointments()
+      fetchRecordsCount()
+    }
+  }, [user])
+
+  const fetchAppointments = async () => {
+    if (!user) return
+    
+    const { data } = await supabase
+      .from('appointments')
+      .select(`
+        id,
+        appointment_date,
+        appointment_time,
+        status,
+        doctor_profile:profiles!doctor_id(full_name)
+      `)
+      .eq('patient_id', user.id)
+      .gte('appointment_date', new Date().toISOString().split('T')[0])
+      .order('appointment_date')
+      .limit(5)
+
+    if (data) setAppointments(data)
+  }
+
+  const fetchRecordsCount = async () => {
+    if (!user) return
+    
+    const { count } = await supabase
+      .from('medical_records')
+      .select('*', { count: 'exact', head: true })
+      .eq('patient_id', user.id)
+
+    if (count) setRecordsCount(count)
+  }
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -24,8 +76,12 @@ export const PatientDashboard = () => {
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">2</div>
-            <p className="text-xs text-muted-foreground">Next: Tomorrow at 2:00 PM</p>
+            <div className="text-2xl font-bold">{appointments.length}</div>
+            <p className="text-xs text-muted-foreground">
+              {appointments.length > 0 
+                ? `Next: ${new Date(appointments[0].appointment_date).toLocaleDateString()}` 
+                : 'No upcoming appointments'}
+            </p>
           </CardContent>
         </Card>
 
@@ -35,7 +91,7 @@ export const PatientDashboard = () => {
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">12</div>
+            <div className="text-2xl font-bold">{recordsCount}</div>
             <p className="text-xs text-muted-foreground">Documents available</p>
           </CardContent>
         </Card>
@@ -107,26 +163,43 @@ export const PatientDashboard = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>Recent Appointments</CardTitle>
-            <CardDescription>Your latest healthcare visits</CardDescription>
+            <CardTitle>Upcoming Appointments</CardTitle>
+            <CardDescription>Your scheduled healthcare visits</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              <div className="flex items-center space-x-4">
-                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium">Dr. Smith - General Checkup</p>
-                  <p className="text-xs text-muted-foreground">Dec 15, 2024 - Completed</p>
-                </div>
+            {appointments.length === 0 ? (
+              <div className="text-center py-8">
+                <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
+                <p className="text-sm text-muted-foreground">No upcoming appointments</p>
+                <Button 
+                  variant="link" 
+                  onClick={() => navigate('/book-appointment')}
+                  className="mt-2"
+                >
+                  Book your first appointment
+                </Button>
               </div>
-              <div className="flex items-center space-x-4">
-                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium">Dr. Johnson - Follow-up</p>
-                  <p className="text-xs text-muted-foreground">Dec 22, 2024 - Scheduled</p>
-                </div>
+            ) : (
+              <div className="space-y-4">
+                {appointments.map((apt) => (
+                  <div key={apt.id} className="flex items-center space-x-4">
+                    <div className={`w-2 h-2 rounded-full ${
+                      apt.status === 'completed' ? 'bg-green-500' : 
+                      apt.status === 'confirmed' ? 'bg-blue-500' : 
+                      'bg-yellow-500'
+                    }`}></div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium">
+                        Dr. {apt.doctor_profile.full_name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {new Date(apt.appointment_date).toLocaleDateString()} at {apt.appointment_time} - {apt.status}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
+            )}
           </CardContent>
         </Card>
       </div>

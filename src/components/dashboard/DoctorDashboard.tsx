@@ -1,12 +1,66 @@
+import { useState, useEffect } from 'react'
 import { useAuth } from '@/hooks/useAuth'
+import { supabase } from '@/integrations/supabase/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Calendar, Users, Clock, TrendingUp, Bell } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
+interface Appointment {
+  id: string
+  appointment_date: string
+  appointment_time: string
+  status: string
+  reason_for_visit: string
+  patient_profile: {
+    full_name: string
+  }
+}
+
 export const DoctorDashboard = () => {
-  const { profile } = useAuth()
+  const { user, profile } = useAuth()
   const navigate = useNavigate()
+  const [todayAppointments, setTodayAppointments] = useState<Appointment[]>([])
+  const [totalPatients, setTotalPatients] = useState(0)
+
+  useEffect(() => {
+    if (user) {
+      fetchTodayAppointments()
+      fetchTotalPatients()
+    }
+  }, [user])
+
+  const fetchTodayAppointments = async () => {
+    if (!user) return
+    
+    const today = new Date().toISOString().split('T')[0]
+    const { data } = await supabase
+      .from('appointments')
+      .select(`
+        id,
+        appointment_date,
+        appointment_time,
+        status,
+        reason_for_visit,
+        patient_profile:profiles!patient_id(full_name)
+      `)
+      .eq('doctor_id', user.id)
+      .eq('appointment_date', today)
+      .order('appointment_time')
+
+    if (data) setTodayAppointments(data)
+  }
+
+  const fetchTotalPatients = async () => {
+    if (!user) return
+    
+    const { count } = await supabase
+      .from('appointments')
+      .select('patient_id', { count: 'exact', head: true })
+      .eq('doctor_id', user.id)
+
+    if (count) setTotalPatients(count)
+  }
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -24,8 +78,11 @@ export const DoctorDashboard = () => {
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">8</div>
-            <p className="text-xs text-muted-foreground">2 completed, 6 remaining</p>
+            <div className="text-2xl font-bold">{todayAppointments.length}</div>
+            <p className="text-xs text-muted-foreground">
+              {todayAppointments.filter(a => a.status === 'completed').length} completed, {' '}
+              {todayAppointments.filter(a => a.status !== 'completed' && a.status !== 'cancelled').length} remaining
+            </p>
           </CardContent>
         </Card>
 
@@ -35,8 +92,8 @@ export const DoctorDashboard = () => {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">247</div>
-            <p className="text-xs text-muted-foreground">+12 new this month</p>
+            <div className="text-2xl font-bold">{totalPatients}</div>
+            <p className="text-xs text-muted-foreground">Unique patients served</p>
           </CardContent>
         </Card>
 
@@ -70,44 +127,33 @@ export const DoctorDashboard = () => {
             <CardDescription>Your appointments for today</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium">John Doe</p>
-                  <p className="text-xs text-muted-foreground">General Checkup</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm">9:00 AM</p>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-green-100 text-green-800">
-                    Completed
-                  </span>
-                </div>
+            {todayAppointments.length === 0 ? (
+              <div className="text-center py-8">
+                <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
+                <p className="text-sm text-muted-foreground">No appointments scheduled for today</p>
               </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium">Sarah Wilson</p>
-                  <p className="text-xs text-muted-foreground">Follow-up</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm">10:30 AM</p>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-800">
-                    Next
-                  </span>
-                </div>
+            ) : (
+              <div className="space-y-4">
+                {todayAppointments.slice(0, 3).map((apt) => (
+                  <div key={apt.id} className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium">{apt.patient_profile.full_name}</p>
+                      <p className="text-xs text-muted-foreground">{apt.reason_for_visit}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm">{apt.appointment_time}</p>
+                      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs ${
+                        apt.status === 'completed' ? 'bg-green-100 text-green-800' :
+                        apt.status === 'confirmed' ? 'bg-blue-100 text-blue-800' :
+                        'bg-gray-100 text-gray-800'
+                      }`}>
+                        {apt.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium">Mike Johnson</p>
-                  <p className="text-xs text-muted-foreground">Consultation</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm">2:00 PM</p>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800">
-                    Scheduled
-                  </span>
-                </div>
-              </div>
-            </div>
+            )}
           </CardContent>
         </Card>
 

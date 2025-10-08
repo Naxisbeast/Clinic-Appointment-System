@@ -1,12 +1,43 @@
+import { useState, useEffect } from 'react'
 import { useAuth } from '@/hooks/useAuth'
+import { supabase } from '@/integrations/supabase/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Users, Calendar, Settings, BarChart3 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 export const AdminDashboard = () => {
-  const { profile } = useAuth()
+  const { user, profile } = useAuth()
   const navigate = useNavigate()
+  const [stats, setStats] = useState({
+    totalUsers: 0,
+    doctors: 0,
+    patients: 0,
+    todayAppointments: 0
+  })
+
+  useEffect(() => {
+    if (user && profile?.role === 'admin') {
+      fetchStats()
+    }
+  }, [user, profile])
+
+  const fetchStats = async () => {
+    const [usersResult, doctorsResult, patientsResult, appointmentsResult] = await Promise.all([
+      supabase.from('profiles').select('*', { count: 'exact', head: true }),
+      supabase.from('doctors').select('*', { count: 'exact', head: true }),
+      supabase.from('patients').select('*', { count: 'exact', head: true }),
+      supabase.from('appointments').select('*', { count: 'exact', head: true })
+        .eq('appointment_date', new Date().toISOString().split('T')[0])
+    ])
+
+    setStats({
+      totalUsers: usersResult.count || 0,
+      doctors: doctorsResult.count || 0,
+      patients: patientsResult.count || 0,
+      todayAppointments: appointmentsResult.count || 0
+    })
+  }
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -24,8 +55,8 @@ export const AdminDashboard = () => {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">342</div>
-            <p className="text-xs text-muted-foreground">+15 this week</p>
+            <div className="text-2xl font-bold">{stats.totalUsers}</div>
+            <p className="text-xs text-muted-foreground">System-wide users</p>
           </CardContent>
         </Card>
 
@@ -35,8 +66,8 @@ export const AdminDashboard = () => {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">12</div>
-            <p className="text-xs text-muted-foreground">All available today</p>
+            <div className="text-2xl font-bold">{stats.doctors}</div>
+            <p className="text-xs text-muted-foreground">Registered doctors</p>
           </CardContent>
         </Card>
 
@@ -46,8 +77,8 @@ export const AdminDashboard = () => {
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">89</div>
-            <p className="text-xs text-muted-foreground">12% increase from yesterday</p>
+            <div className="text-2xl font-bold">{stats.todayAppointments}</div>
+            <p className="text-xs text-muted-foreground">Scheduled for today</p>
           </CardContent>
         </Card>
 
