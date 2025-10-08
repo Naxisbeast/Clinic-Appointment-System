@@ -451,6 +451,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      is_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       schedule_appointment_confirmation: {
         Args: { appointment_id: string }
         Returns: undefined
