@@ -65,7 +65,17 @@ export const DoctorAvailability = () => {
     if (error) {
       console.error('Error fetching working hours:', error)
     } else if (data?.working_hours) {
-      setWorkingHours(data.working_hours as unknown as WorkingHours)
+      // Merge fetched data with default hours to ensure all days have the required structure
+      const fetchedHours = data.working_hours as any
+      setWorkingHours({
+        monday: fetchedHours?.monday || defaultHours,
+        tuesday: fetchedHours?.tuesday || defaultHours,
+        wednesday: fetchedHours?.wednesday || defaultHours,
+        thursday: fetchedHours?.thursday || defaultHours,
+        friday: fetchedHours?.friday || defaultHours,
+        saturday: fetchedHours?.saturday || { enabled: false, start: '09:00', end: '17:00' },
+        sunday: fetchedHours?.sunday || { enabled: false, start: '09:00', end: '17:00' }
+      })
     }
   }
 
