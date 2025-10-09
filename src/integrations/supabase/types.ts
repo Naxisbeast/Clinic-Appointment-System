@@ -463,6 +463,10 @@ export type Database = {
         Args: { appointment_id: string }
         Returns: undefined
       }
+      shares_appointment_with: {
+        Args: { current_user_id: string; profile_user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       appointment_status:
