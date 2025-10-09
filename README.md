@@ -2,7 +2,7 @@
 
 ### Project Info
 
-This is our **Clinic Appointment Scheduling System** — a web app that lets patients, doctors, and admins manage appointments efficiently.
+This is our **Clinic Appointment Scheduling System** a web app that lets patients, doctors, and admins manage appointments efficiently.
 
 ---
 
