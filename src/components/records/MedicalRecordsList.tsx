@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { FileText, Calendar, User, Stethoscope, Plus, Eye } from 'lucide-react'
+import { FileText, Calendar, User, Stethoscope, Plus, Eye, ArrowLeft } from 'lucide-react'
 import { format } from 'date-fns'
 
 interface MedicalRecord {
@@ -138,12 +138,18 @@ export const MedicalRecordsList = ({ onAddRecord, onViewRecord }: MedicalRecords
              'All medical records in the system'}
           </p>
         </div>
-        {(profile?.role === 'doctor' || profile?.role === 'admin') && onAddRecord && (
-          <Button onClick={onAddRecord}>
-            <Plus className="h-4 w-4 mr-2" />
-            Add Record
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={() => window.location.href = '/dashboard'}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Dashboard
           </Button>
-        )}
+          {(profile?.role === 'doctor' || profile?.role === 'admin') && onAddRecord && (
+            <Button onClick={onAddRecord}>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Record
+            </Button>
+          )}
+        </div>
       </div>
 
       {records.length === 0 ? (

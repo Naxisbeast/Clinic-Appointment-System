@@ -167,6 +167,10 @@ export const MedicalRecordDetails = ({ recordId, onBack }: MedicalRecordDetailsP
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Records
         </Button>
+        <Button variant="outline" size="sm" onClick={() => window.location.href = '/dashboard'}>
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Dashboard
+        </Button>
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
             <h1 className="text-2xl font-bold text-foreground">{record.title}</h1>

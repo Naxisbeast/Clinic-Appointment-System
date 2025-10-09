@@ -136,10 +136,37 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut()
-    if (error) {
-      toast.error(error.message)
-    } else {
+    try {
+      // Only attempt to sign out if we have a session
+      if (!session) {
+        // Clear local state even if no session
+        setUser(null)
+        setSession(null)
+        setProfile(null)
+        toast.success('Signed out successfully!')
+        return
+      }
+      
+      const { error } = await supabase.auth.signOut()
+      if (error) {
+        // Ignore session_not_found errors as the user is already logged out
+        if (error.message.includes('session_not_found') || error.message.includes('Session not found')) {
+          setUser(null)
+          setSession(null)
+          setProfile(null)
+          toast.success('Signed out successfully!')
+        } else {
+          toast.error(error.message)
+        }
+      } else {
+        toast.success('Signed out successfully!')
+      }
+    } catch (error) {
+      console.error('Sign out error:', error)
+      // Clear state anyway
+      setUser(null)
+      setSession(null)
+      setProfile(null)
       toast.success('Signed out successfully!')
     }
   }
