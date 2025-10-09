@@ -8,13 +8,7 @@ This is our **Clinic Appointment Scheduling System** a web app that lets patient
 
 ### 🧑‍💻 How to Work on the Project
 
-#### Option 1: Use Lovable
-
-* Open our project on Lovable.
-* Make your edits or add features.
-* Changes are committed automatically to the repo.
-
-#### Option 2: Work Locally
+####  Work Locally
 
 If you prefer your own IDE (VS Code, etc.):
 
@@ -34,7 +28,7 @@ npm run dev
 
 ---
 
-#### Option 3: Edit on GitHub
+#### Option 2: Edit on GitHub
 
 * Open the file in GitHub.
 * Click the **Edit (pencil)** icon.
@@ -42,7 +36,7 @@ npm run dev
 
 ---
 
-#### Option 4: Use GitHub Codespaces
+#### Option 3: Use GitHub Codespaces
 
 * Go to the repo page.
 * Click **Code → Codespaces → New Codespace**.
