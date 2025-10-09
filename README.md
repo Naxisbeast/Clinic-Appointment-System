@@ -1,73 +1,78 @@
-# Welcome to your Lovable project
+# Clinic Appointment Scheduling System (CASS)
 
-## Project info
+### Project Info
 
-**URL**: https://lovable.dev/projects/8eb4caa1-2b7c-40ac-84d0-e205378e76dd
+This is our **Clinic Appointment Scheduling System** — a web app that lets patients, doctors, and admins manage appointments efficiently.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+### 🧑‍💻 How to Work on the Project
 
-**Use Lovable**
+#### Option 1: Use Lovable
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/8eb4caa1-2b7c-40ac-84d0-e205378e76dd) and start prompting.
+* Open our project on Lovable.
+* Make your edits or add features.
+* Changes are committed automatically to the repo.
 
-Changes made via Lovable will be committed automatically to this repo.
+#### Option 2: Work Locally
 
-**Use your preferred IDE**
+If you prefer your own IDE (VS Code, etc.):
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+```bash
+# Step 1: Clone the repository
+git clone <PROJECT_GIT_URL>
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+# Step 2: Enter the project folder
+cd <PROJECT_NAME>
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+# Step 3: Install dependencies
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Run the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+#### Option 3: Edit on GitHub
 
-**Use GitHub Codespaces**
+* Open the file in GitHub.
+* Click the **Edit (pencil)** icon.
+* Make your changes and commit.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
+#### Option 4: Use GitHub Codespaces
 
-This project is built with:
+* Go to the repo page.
+* Click **Code → Codespaces → New Codespace**.
+* Make your edits directly, then commit and push.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+### ⚙️ Tech Stack
 
-Simply open [Lovable](https://lovable.dev/projects/8eb4caa1-2b7c-40ac-84d0-e205378e76dd) and click on Share -> Publish.
+* **Vite**
+* **TypeScript**
+* **React**
+* **shadcn-ui**
+* **Tailwind CSS**
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+### 🚀 Deployment
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+To deploy, open the project in Lovable and go to:
+**Share → Publish**
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+---
+
+### 🌐 Custom Domain
+
+You can connect a custom domain:
+
+* Go to **Project → Settings → Domains → Connect Domain**.
+
+---
+
+This document is for **our team** — use it to stay consistent when editing, testing, and deploying updates.
