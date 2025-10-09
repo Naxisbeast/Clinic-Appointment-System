@@ -14,7 +14,7 @@ const signUpSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
   confirmPassword: z.string(),
   full_name: z.string().min(2, 'Full name must be at least 2 characters'),
-  role: z.enum(['patient', 'doctor']),
+  role: z.enum(['patient', 'doctor', 'admin']),
   specialization: z.string().optional(),
   license_number: z.string().optional(),
 }).refine((data) => data.password === data.confirmPassword, {
@@ -40,7 +40,7 @@ export const SignUpForm = ({ onToggleMode }: SignUpFormProps) => {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [selectedRole, setSelectedRole] = useState<'patient' | 'doctor'>('patient')
+  const [selectedRole, setSelectedRole] = useState<'patient' | 'doctor' | 'admin'>('patient')
   const { signUp } = useAuth()
 
   const {
@@ -70,7 +70,7 @@ export const SignUpForm = ({ onToggleMode }: SignUpFormProps) => {
     setLoading(false)
   }
 
-  const handleRoleChange = (role: 'patient' | 'doctor') => {
+  const handleRoleChange = (role: 'patient' | 'doctor' | 'admin') => {
     setSelectedRole(role)
     setValue('role', role)
   }
@@ -111,6 +111,7 @@ export const SignUpForm = ({ onToggleMode }: SignUpFormProps) => {
           <SelectContent>
             <SelectItem value="patient">Patient</SelectItem>
             <SelectItem value="doctor">Doctor</SelectItem>
+            <SelectItem value="admin">Administrator</SelectItem>
           </SelectContent>
         </Select>
         {errors.role && (

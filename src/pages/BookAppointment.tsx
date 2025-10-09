@@ -13,6 +13,7 @@ import { useNavigate } from 'react-router-dom'
 interface Doctor {
   id: string
   specialization: string
+  consultation_fee: number | null
   profiles: {
     full_name: string
   }
@@ -42,6 +43,7 @@ export const BookAppointment = () => {
       .select(`
         id,
         specialization,
+        consultation_fee,
         profiles!inner(full_name)
       `)
       .eq('is_available', true)
@@ -136,6 +138,7 @@ export const BookAppointment = () => {
                   {doctors.map((doctor) => (
                     <SelectItem key={doctor.id} value={doctor.id}>
                       Dr. {doctor.profiles.full_name} - {doctor.specialization}
+                      {doctor.consultation_fee && ` - $${doctor.consultation_fee}`}
                     </SelectItem>
                   ))}
                 </SelectContent>
