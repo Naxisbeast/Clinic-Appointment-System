@@ -190,7 +190,7 @@ export const PatientDashboard = () => {
                     }`}></div>
                     <div className="flex-1">
                       <p className="text-sm font-medium">
-                        Dr. {apt.doctor_profile.full_name}
+                        Dr. {apt.doctor_profile?.full_name || 'Unknown Doctor'}
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {new Date(apt.appointment_date).toLocaleDateString()} at {apt.appointment_time} - {apt.status}

@@ -41,7 +41,14 @@ export const BookAppointment = () => {
     try {
       const { data: doctorData, error: doctorError } = await supabase
         .from('doctors')
-        .select('id, specialization, consultation_fee')
+        .select(`
+          id,
+          specialization,
+          consultation_fee,
+          profiles!inner (
+            full_name
+          )
+        `)
         .eq('is_available', true)
 
       if (doctorError) {
@@ -56,27 +63,7 @@ export const BookAppointment = () => {
         return
       }
 
-      // Fetch profile data for each doctor
-      const doctorsWithProfiles = await Promise.all(
-        doctorData.map(async (doctor) => {
-          const { data: profileData, error: profileError } = await supabase
-            .from('profiles')
-            .select('full_name')
-            .eq('id', doctor.id)
-            .single()
-
-          if (profileError) {
-            console.error('Profile fetch error for doctor:', doctor.id, profileError)
-          }
-
-          return {
-            ...doctor,
-            profiles: profileData || { full_name: 'Unknown' }
-          }
-        })
-      )
-
-      setDoctors(doctorsWithProfiles)
+      setDoctors(doctorData)
     } catch (error) {
       console.error('Unexpected error fetching doctors:', error)
       toast.error('Error loading doctors')
