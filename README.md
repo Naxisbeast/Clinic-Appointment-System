@@ -54,12 +54,6 @@ npm run dev
 
 ---
 
-### 🚀 Deployment
-
-To deploy, open the project in Lovable and go to:
-**Share → Publish**
-
----
 
 ### 🌐 Custom Domain
 
