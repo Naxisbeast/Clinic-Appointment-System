@@ -117,17 +117,20 @@ The Vite dev server is configured in `vite.config.ts`.
 
 ## Screenshots
 
-Screenshots will be added after the interface is reviewed and cleaned.
-
-| Screen | Status |
+| Screen | Preview |
 |---|---|
-| Landing / home page | To be added |
-| Authentication page | To be added |
-| Patient dashboard | To be added |
-| Doctor dashboard | To be added |
-| Admin dashboard | To be added |
-| Appointment booking | To be added |
-| Patient records | To be added |
+| Landing / home page | ![Landing page](screenshots/01-landing-page.png) |
+| Contact sales | ![Contact sales](screenshots/02-contact-sales.png) |
+| Create account | ![Create account](screenshots/03-create-account.png) |
+| Patient dashboard (light) | ![Patient dashboard light](screenshots/04-patient-dashboard-light.png) |
+| Book appointment | ![Book appointment](screenshots/05-book-appointment.png) |
+| Medical record detail | ![Medical record](screenshots/06-medical-record-detail.png) |
+| Profile settings | ![Profile settings](screenshots/07-profile-settings.png) |
+| Patient dashboard (dark) | ![Patient dashboard dark](screenshots/08-patient-dashboard-dark.png) |
+| Admin dashboard | ![Admin dashboard](screenshots/09-admin-dashboard.png) |
+| User management | ![User management](screenshots/10-user-management.png) |
+| Analytics — appointment trends | ![Appointment trends](screenshots/11-analytics-appointment-trends.png) |
+| Analytics — status distribution | ![Status distribution](screenshots/12-analytics-status-distribution.png) |
 
 ## What I Learned
 
