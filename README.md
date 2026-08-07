@@ -21,6 +21,17 @@ I include this project in my portfolio as evidence of collaborative software dev
 
 It should not be read as a claim that I personally built every feature in the system.
 
+## My Contribution
+
+This was a team project with multiple contributors. Within the team, my areas of work were:
+
+- **Authentication and Supabase integration** — the Supabase client, auth flows, and role-based routing that gate patient, doctor, and admin views.
+- **Appointment booking and records** — the booking workflow, schedule views, and patient record handling.
+- **Notification pipeline** — the Supabase functions and notification settings that manage appointment communication.
+- **Dashboards and UI** — the patient, doctor, and admin dashboard layouts and reusable UI components.
+
+The system was built collaboratively by all team members (contributors included SammyKM-25, xolanisiphe, itu1111, and Lathitha27, alongside myself). This section records the areas I personally worked on; it should not be read as a claim that I built every feature alone.
+
 ## Purpose
 
 Clinic appointment systems need to reduce booking confusion, improve schedule visibility, and help different users access the right information. This project explores those ideas through a student-level web application with patient, doctor, and admin roles.
